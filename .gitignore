@@ -1,0 +1,14 @@
+src/test/resources/env.properties
+target/
+.allure
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+.kotlin
+
+.idea
+*.iws
+*.iml
+*.ipr
+
+.DS_Store

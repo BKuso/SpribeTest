@@ -1,0 +1,13 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Spribe API Testing">
+    <listeners>
+        <listener class-name="com.my.listeners.AfterSuiteListener"/>
+    </listeners>
+    <test name="API" preserve-order="false">
+        <packages>
+            <package name="com.my"/>
+            <package name="com.my.*"/>
+        </packages>
+    </test>
+</suite>
