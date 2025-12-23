@@ -28,7 +28,7 @@ public class PlayerCreationTest extends PlayerBaseTest {
         String screenName = format("screen_%s", Faker.instance().number().digits(13));
         String age = String.valueOf(Faker.instance().number().numberBetween(18, 70));
 
-        PlayerModel createdPlayer = playerClient.createPlayer(EDITOR, age, "male", login,
+        PlayerModel createdPlayer = playerClient.createPlayer("admin", age, "male", login,
                         password, "user", screenName)
                 .then().log().ifValidationFails()
                 .assertThat()
@@ -93,5 +93,23 @@ public class PlayerCreationTest extends PlayerBaseTest {
                 .then().log().ifValidationFails()
                 .assertThat()
                 .statusCode(HTTP_FORBIDDEN);
+    }
+
+    @Story("Player Creation")
+    @Issue("Possible create user with incorrect gender")
+    @Severity(SeverityLevel.CRITICAL)
+    @Test(description = "Negative create player test with wrong gender", groups = "negative")
+    public void negativeGenderCreationTest(){
+        LOG.info("Creating new player with incorrect gender");
+        String login = Faker.instance().name().username();
+        String password = Faker.instance().internet().password(8, 16,
+                true, false, true);
+        String screenName = format("screen_%s", Faker.instance().number().digits(13));
+        String age = String.valueOf(Faker.instance().number().numberBetween(18, 60));
+        playerClient.createPlayer(EDITOR, age, "alien", login,
+                        password, "user", screenName)
+                .then().log().ifValidationFails()
+                .assertThat()
+                .statusCode(HTTP_BAD_REQUEST);
     }
 }

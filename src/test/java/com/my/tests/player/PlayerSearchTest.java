@@ -74,7 +74,7 @@ public class PlayerSearchTest extends PlayerBaseTest {
 
     @Story("Player Search")
     @Issue("Expected status code <404> but was <200>")
-    @Severity(SeverityLevel.NORMAL)
+    @Severity(SeverityLevel.CRITICAL)
     @Test(description = "Negative get player by id", groups = "negative")
     public void negativeGetPlayerByIdTest() {
         LOG.info("Getting player by wrong id");

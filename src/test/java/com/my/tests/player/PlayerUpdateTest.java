@@ -75,7 +75,7 @@ public class PlayerUpdateTest extends PlayerBaseTest {
     }
 
     @Story("Player Update")
-    @Severity(SeverityLevel.NORMAL)
+    @Severity(SeverityLevel.CRITICAL)
     @Test(description = "Negative forbidden update player", groups = "negative")
     public void negativeForbiddenUpdatePlayerTest() {
         LOG.info("Preparing data for negative update player");
@@ -97,7 +97,7 @@ public class PlayerUpdateTest extends PlayerBaseTest {
     }
 
     @Story("Player Update")
-    @Severity(SeverityLevel.NORMAL)
+    @Severity(SeverityLevel.CRITICAL)
     @Test(description = "Negative bad request update player", groups = "negative")
     public void negativeBadRequestUpdatePlayerTest() {
         LOG.info("Preparing data for negative update player");

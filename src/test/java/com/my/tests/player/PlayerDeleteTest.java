@@ -56,7 +56,7 @@ public class PlayerDeleteTest extends PlayerBaseTest {
 
     @Story("Player Deletion")
     @Issue("Expected status code <404> but was <403>")//there should be id of ticket from TMS, but I have no TMS access.
-    @Severity(SeverityLevel.NORMAL)
+    @Severity(SeverityLevel.CRITICAL)
     @Test(description = "Negative delete unexist player test", groups = "negative")
     public void negativeDeletePlayerTest() {
         LOG.info("Deleting unexist player");
@@ -68,7 +68,7 @@ public class PlayerDeleteTest extends PlayerBaseTest {
 
     @Story("Player Deletion")
     @Issue("Expected status code <401> but was <404>")  //same
-    @Severity(SeverityLevel.NORMAL)
+    @Severity(SeverityLevel.CRITICAL)
     @Test(description = "Negative unauthorized delete player test", groups = "negative")
     public void negativeUnauthorizedDeleteTest() {
         LOG.info("Deleting player without authorization");
@@ -80,11 +80,11 @@ public class PlayerDeleteTest extends PlayerBaseTest {
 
     @Story("Player Deletion")
     @Issue("Expected status code <403> but was <204>") //same
-    @Severity(SeverityLevel.NORMAL)
+    @Severity(SeverityLevel.CRITICAL)
     @Test(description = "Negative forbidden delete player test", groups = "negative")
     public void negativeForbiddenDeleteTest() {
         LOG.info("Deleting player with forbidden role");
-        playerClient.deletePlayer("test", new PlayerRequestModel(createdPlayerId))
+        playerClient.deletePlayer("user", new PlayerRequestModel(createdPlayerId))
                 .then().log().ifValidationFails()
                 .assertThat()
                 .statusCode(HTTP_FORBIDDEN);
